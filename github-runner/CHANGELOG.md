@@ -1,4 +1,7 @@
 # Changelog
+## [2.339.0] - 2026-12-10
+- Automatically updated to version 2.339.0
+
 ## [2.338.2] - 2026-10-27
 - Automatically updated to version 2.338.2
 
