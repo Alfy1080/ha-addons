@@ -17,7 +17,7 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '8099', 10);
-const APP_VERSION = '1.1.7';
+const APP_VERSION = '1.1.8';
 
 // ---------------------------------------------------------------------------
 // Configuration: parse write/read paths from options.json or environment

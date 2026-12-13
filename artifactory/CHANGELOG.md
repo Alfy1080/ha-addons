@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.8 — 2026-12-13
+
+### Fixed
+- **Stray `\n` in Header**: Removed literal `\n` characters after `<head>` in `index.html` that caused `\n` to render at the top of the page
+
 ## 1.1.7 — 2026-08-26
 
 ### Fixed
