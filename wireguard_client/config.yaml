@@ -1,6 +1,6 @@
 name: "WireGuard Client"
 description: "Lightweight, site-to-site-capable WireGuard VPN client add-on with NAT masquerading and DDNS/handshake watchdog."
-version: "1.0.0"
+version: "1.0.1"
 slug: "wireguard_client"
 url: "https://github.com/Alfy1080/ha-addons/tree/main/wireguard_client"
 init: false

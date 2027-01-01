@@ -106,9 +106,16 @@ if ip link show "${WG_IFACE}" >/dev/null 2>&1; then
     wg-quick down "${WG_IFACE}" >/dev/null 2>&1 || ip link delete "${WG_IFACE}" 2>/dev/null || true
 fi
 
-# Enable IPv4 forwarding for site-to-site routing
-log "Enabling net.ipv4.ip_forward=1..."
-sysctl -w net.ipv4.ip_forward=1 >/dev/null
+# Ensure IPv4 forwarding is enabled for site-to-site routing
+CURRENT_FWD="$(cat /proc/sys/net/ipv4/ip_forward 2>/dev/null || echo 0)"
+if [[ "${CURRENT_FWD}" == "1" ]]; then
+    log "net.ipv4.ip_forward is already enabled (1)."
+else
+    log "Enabling net.ipv4.ip_forward=1..."
+    if ! sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1; then
+        log "WARNING: Could not set net.ipv4.ip_forward=1 (read-only /proc/sys). Site-to-site forwarding requires net.ipv4.ip_forward=1 on the host."
+    fi
+fi
 
 # Bring up tunnel
 log "Starting WireGuard interface ${WG_IFACE} -> ${ENDPOINT} (AllowedIPs: ${ALLOWED_IPS_CSV})..."
