@@ -12,6 +12,7 @@ This is a custom [Home Assistant](https://www.home-assistant.io/) add-on reposit
 | **Honeygain** | Runs the [Honeygain](https://www.honeygain.com/) passive income client as an HA add-on |
 | **Unpackerr** | Automates extraction of downloaded archives for media managers (Sonarr, Radarr, etc.) |
 | **GitHub Runner** | Runs a self-hosted GitHub Actions runner as an HA add-on for CI/CD deployments |
+| **WireGuard Client** | Lightweight, site-to-site-capable WireGuard VPN client with NAT masquerading and DDNS/handshake watchdog |
 
 ---
 
@@ -36,6 +37,7 @@ ha-addons/
 ├── Honeygain/           # Honeygain add-on
 ├── Unpackerr/           # Unpackerr add-on
 ├── github-runner/       # Self-hosted GitHub Actions runner add-on
+├── wireguard_client/    # Site-to-site-capable WireGuard client add-on
 └── scripts/             # Helper scripts
 ```
 

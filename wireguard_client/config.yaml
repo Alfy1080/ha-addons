@@ -1,0 +1,44 @@
+name: "WireGuard Client"
+description: "Lightweight, site-to-site-capable WireGuard VPN client add-on with NAT masquerading and DDNS/handshake watchdog."
+version: "1.0.0"
+slug: "wireguard_client"
+url: "https://github.com/Alfy1080/ha-addons/tree/main/wireguard_client"
+init: false
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+host_network: true
+privileged:
+  - NET_ADMIN
+  - SYS_MODULE
+options:
+  interface_address: ""
+  private_key: ""
+  peer_public_key: ""
+  preshared_key: ""
+  endpoint: ""
+  allowed_ips:
+    - "10.10.20.0/24"
+    - "192.168.31.0/24"
+    - "192.168.30.0/24"
+  persistent_keepalive: 25
+  masquerade_interfaces:
+    - "end0"
+    - "wlan0"
+  watchdog_interval: 30
+  handshake_timeout: 180
+schema:
+  interface_address: str
+  private_key: password
+  peer_public_key: str
+  preshared_key: password?
+  endpoint: str
+  allowed_ips:
+    - str
+  persistent_keepalive: int(0,3600)?
+  masquerade_interfaces:
+    - str
+  watchdog_interval: int(10,600)?
+  handshake_timeout: int(60,1800)?
